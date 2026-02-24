@@ -205,10 +205,11 @@ header p {
 
 .qr-card img {
     width: 100%;
-    max-width: 200px;
     height: auto;
     margin-bottom: 15px;
     border-radius: 8px;
+    aspect-ratio: 10 / 14;
+    object-fit: cover;
 }
 
 .qr-card h3 {

@@ -1,0 +1,23 @@
+{
+  "template_source_type": "pdf",
+  "template_pdf_path": "wetransfer_placa-concierge-vip_2026-02-20_1830/CONCIERGE VIP_placa 10x14_QR Code.pdf",
+  "template_page_index": 0,
+  "template_path": "assets/templates/placa_concierge_vip_base_300dpi.png",
+  "canvas_width": 1181,
+  "canvas_height": 1654,
+  "dpi": 300,
+  "qr_box_x": 0.1982,
+  "qr_box_y": 0.3189,
+  "qr_box_size": 0.6036,
+  "title_box_x": 0.08,
+  "title_box_y": 0.77,
+  "title_box_w": 0.84,
+  "title_box_h": 0.105,
+  "title_font_path": "assets/fonts/GOTHICB.TTF",
+  "title_color": "#FFFFFF",
+  "title_prefix": "CAMAROTE",
+  "title_numeric_padding": 2,
+  "title_size_max": 120,
+  "title_size_min": 46,
+  "title_letter_spacing": 1.5
+}

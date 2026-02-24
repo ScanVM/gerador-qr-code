@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Delete all button
     deleteAllBtn.addEventListener('click', function() {
-        if (!confirm('Tem certeza que deseja apagar todos os QR Codes?')) {
+        if (!confirm('Tem certeza que deseja apagar todas as placas?')) {
             return;
         }
 
@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             })
             .catch(error => {
-                showError('Erro ao apagar QR codes.');
+                showError('Erro ao apagar placas.');
                 console.error('Error:', error);
             });
     });
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
 
-            displayResults(data.files);
+            displayResults(data.files, data.discarded_rows || 0);
         })
         .catch(error => {
             loading.classList.remove('active');
@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function displayResults(files) {
+    function displayResults(files, discardedRows) {
         qrGrid.innerHTML = '';
         qrCount.textContent = files.length;
 
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function() {
             card.dataset.filename = file.filename;
 
             card.innerHTML = `
-                <img src="/output/${file.filename}" alt="QR Code - ${file.nome}">
+                <img src="/output/${file.filename}" alt="Placa - ${file.nome}">
                 <h3>${escapeHtml(file.nome)}</h3>
                 <span class="link">${escapeHtml(file.link)}</span>
                 <div class="card-actions">
@@ -149,6 +149,10 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         resultsSection.classList.add('active');
+
+        if (discardedRows > 0) {
+            showError(`${discardedRows} linha(s) foram ignoradas por falta de "nome" ou "link".`);
+        }
     }
 
     // Global function for delete button
@@ -170,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             })
             .catch(error => {
-                showError('Erro ao apagar QR code.');
+                showError('Erro ao apagar placa.');
                 console.error('Error:', error);
             });
     };
